@@ -9,7 +9,7 @@ description = "A core neural modeling component of FlexNeuART: neural rankers an
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-license-files = ["LICENSE", "LICENSE.RankLib"]
+license-files = ["LICENSE"]
 dependencies = [
     "torch>=2.2",
     "transformers>=4.51,<5",

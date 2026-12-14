@@ -3,6 +3,14 @@
 FlexNeuCORE contains the neural rankers from FlexNeuART and tooling to export
 supported rankers to Hugging Face and Sentence Transformers.
 
+## Install from PyPI
+
+```sh
+python -m pip install flexneucore
+```
+
+For score verification with Sentence Transformers, install `flexneucore[verify]`.
+
 ## Install a local build
 
 From this checkout, run `python -m build --wheel`, then install the wheel into a
@@ -56,7 +64,7 @@ exports by public HTTPS from the R2 prefix
 They check the pinned manifest and every file's SHA-256. No R2 credentials
 are needed to download them. The test downloader uses curl.
 
-Run `python -m unittest discover -s /path/to/FlexNeuCORE-private/tests -v`
+Run `python -m unittest discover -s /path/to/FlexNeuCORE/tests -v`
 from outside the checkout to verify the installed wheel. To reuse a downloaded
 bundle offline, set `FLEXNEUCORE_FIXTURES` to its directory. The default
 download cache is `~/.cache/flexneucore/fixtures-v1`, which can be overridden
