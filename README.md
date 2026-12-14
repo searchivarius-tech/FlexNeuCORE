@@ -1,5 +1,9 @@
 # FlexNeuCORE
 
+[![Pypi version](https://img.shields.io/pypi/v/flexneucore.svg)](http://pypi.python.org/pypi/flexneucore)
+[![Downloads](https://pepy.tech/badge/flexneucore)](https://pepy.tech/project/flexneucore)
+[![Downloads](https://pepy.tech/badge/flexneucore/month)](https://pepy.tech/project/flexneucore)
+
 FlexNeuCORE contains the neural rankers from FlexNeuART and tooling to export
 supported rankers to Hugging Face and Sentence Transformers.
 
