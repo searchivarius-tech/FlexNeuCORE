@@ -15,6 +15,7 @@ CASES = {
     "vanilla_bert_stand": ("vanilla_bert_stand", {"max_doc_len": 24}),
     "vanilla_bert_stand_mean": ("vanilla_bert_stand", {"use_mean_pool": True, "max_doc_len": 24}),
     "vanilla_bert": ("vanilla_bert", {}),
+    "bert_maxp": ("bert_maxp", {"window_size": 10, "stride": 7}),
     "parade_avg": ("parade_avg", {"window_size": 10, "stride": 7}),
     "parade_max": ("parade_max", {"window_size": 10, "stride": 7}),
     "parade_attn": ("parade_attn", {"window_size": 10, "stride": 7}),
@@ -23,6 +24,9 @@ CASES = {
     }),
     "parade_transf_rand": ("parade_transf_rand", {
         "window_size": 10, "stride": 7, "use_pos_emb": False, "aggreg_head_qty": 4,
+    }),
+    "parade_transf_rand_positional": ("parade_transf_rand", {
+        "window_size": 10, "stride": 7, "use_pos_emb": True, "aggreg_head_qty": 4,
     }),
 }
 

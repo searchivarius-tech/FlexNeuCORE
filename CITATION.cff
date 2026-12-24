@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the following paper."
+title: "NMSLIB"
+authors:
+  - family-names: Boytsov
+    given-names: Leonid
+  - family-names: Nyberg
+    given-names: Eric
+preferred-citation:
+  type: conference-paper
+  title: "Flexible retrieval with NMSLIB and FlexNeuART"
+  authors:
+    - family-names: Boytsov
+      given-names: Leonid
+    - family-names: Nyberg
+      given-names: Eric
+  collection-title: "Proceedings of Second Workshop for NLP Open Source Software (NLP-OSS)"
+  start: 32
+  end: 43
+  year: 2020

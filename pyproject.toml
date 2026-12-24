@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flexneucore"
-version = "0.1.0"
-description = "FlexNeuART core components: neural rankers and Hugging Face export tools"
+version = "0.1.1"
+description = "A core neural modeling component of FlexNeuART: neural rankers and Hugging Face export tools"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-license-files = ["LICENSE", "LICENSE.RankLib"]
+license-files = ["LICENSE"]
 dependencies = [
     "torch>=2.2",
     "transformers>=4.51,<5",

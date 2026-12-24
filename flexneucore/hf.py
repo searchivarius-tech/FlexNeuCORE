@@ -12,7 +12,7 @@ from .pair_encoding import PAIR_FIELDS, encode_pairs
 EXPORT_FORMAT_VERSION = 1
 STANDARD_RANKER = "vanilla_bert_stand"
 SUPPORTED_RANKERS = frozenset((
-    STANDARD_RANKER, "vanilla_bert", "parade_avg", "parade_max", "parade_attn",
+    STANDARD_RANKER, "vanilla_bert", "bert_maxp", "parade_avg", "parade_max", "parade_attn",
     "parade_transf_pretr", "parade_transf_rand",
 ))
 

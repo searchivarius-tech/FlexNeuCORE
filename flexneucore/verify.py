@@ -32,10 +32,15 @@ def native_scores(holder, pairs):
 
 
 @torch.inference_mode()
-def verify(checkpoint, hf_model, pairs=None, *, atol=1e-5, rtol=1e-4, revision=None):
+def verify(checkpoint, hf_model, pairs=None, *, atol=1e-5, rtol=1e-4, revision=None,
+           max_doc_len=None):
     from sentence_transformers import CrossEncoder
 
     holder = load_native(checkpoint, export_only=True)
+    if max_doc_len is not None:
+        if type(max_doc_len) is not int or max_doc_len <= 0:
+            raise ValueError("Maximum document length must be a positive integer")
+        holder.max_doc_len = max_doc_len
     pairs = default_pairs(holder) if pairs is None else pairs
     if not pairs:
         raise ValueError("Verification requires at least one query/document pair")
@@ -47,6 +52,11 @@ def verify(checkpoint, hf_model, pairs=None, *, atol=1e-5, rtol=1e-4, revision=N
     tokenizer = AutoTokenizer.from_pretrained(hf_model, **settings)
     model = AutoModelForSequenceClassification.from_pretrained(hf_model, **settings).eval()
     cross = CrossEncoder(hf_model, device="cpu", **settings)
+    if max_doc_len is not None:
+        for active_tokenizer in (tokenizer, cross.tokenizer):
+            if not hasattr(active_tokenizer, "max_doc_len"):
+                raise ValueError("Document-length overrides require a fixed-width tokenizer")
+            active_tokenizer.max_doc_len = max_doc_len
     if not isinstance(cross.activation_fn, torch.nn.Identity):
         raise ValueError("Export must configure CrossEncoder to return raw scores with identity activation")
     failures = []
@@ -97,10 +107,12 @@ def main():
     parser.add_argument("--atol", type=float, default=1e-5)
     parser.add_argument("--rtol", type=float, default=1e-4)
     parser.add_argument("--revision")
+    parser.add_argument("--max-doc-len", type=int,
+                        help="Override the document token limit for native and fixed-width HF scoring")
     args = parser.parse_args()
     model = convert(args.checkpoint, args.convert_to) if args.convert_to else args.hf_model
     verify(args.checkpoint, str(model), read_pairs(args.pairs) if args.pairs else None,
-           atol=args.atol, rtol=args.rtol, revision=args.revision)
+           atol=args.atol, rtol=args.rtol, revision=args.revision, max_doc_len=args.max_doc_len)
 
 
 if __name__ == "__main__":

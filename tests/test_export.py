@@ -10,6 +10,7 @@ import torch
 
 from fixtures import load_fixtures
 from flexneucore.export import convert, load_native
+from flexneucore.models.base import ModelSerializer
 from flexneucore.verify import native_scores, verify
 
 
@@ -52,3 +53,25 @@ class ExportTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unsupported"):
                 convert(weights, root / "output")
             self.assertFalse((root / "output").exists())
+
+    def test_maxp_and_positional_parade_with_document_length_override(self):
+        with tempfile.TemporaryDirectory() as temporary, patch.dict(
+            "os.environ", {"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"},
+        ), patch.object(socket.socket, "connect", side_effect=AssertionError("Scoring must run offline")):
+            root = Path(temporary)
+            for name in ("bert_maxp", "parade_transf_rand"):
+                with self.subTest(ranker=name):
+                    holder = ModelSerializer(name)
+                    holder.model_args_processed = {
+                        "bert_flavor": str(self.fixtures / "backbone"),
+                        "window_size": 10,
+                        "stride": 7,
+                    }
+                    holder.model = holder.model_class(**holder.model_args_processed).eval()
+                    holder.max_query_len = 5
+                    holder.max_doc_len = 42
+                    checkpoint = root / f"{name}.native"
+                    holder.save_all(str(checkpoint))
+                    output = convert(checkpoint, root / name)
+                    verify(checkpoint, str(output))
+                    verify(checkpoint, str(output), max_doc_len=57)
